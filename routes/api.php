@@ -2,17 +2,25 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-
+use App\Models\AuthController;
 use App\Http\Controllers\Api\studentController;
 
-Route::get('/students',[studentController::class, 'index']);
+Route::post('/register',[AuthController::class,'register']);
+Route::post('/login', [AuthController::class,'login']);
 
-Route::get('/students/{id}', [studentController::class, 'show']);
+Route::middleware('auth:sanctum')->group(function()
+{
 
-Route::post('/students',[studentController::class, 'store']);
+    Route::get('/logout',[AuthController::class,'logout']);
 
-Route::put('/students/{id}', [studentController::class, 'update']);
+    Route::get('/students',[studentController::class, 'index']);
+    Route::get('/students/{student}', [studentController::class, 'show']);
 
-Route::patch('/students/{id}', [studentController::class, 'updatePartial']);
+    Route::post('/students',[studentController::class, 'store']);
 
-Route::delete('/students/{id}', [studentController::class, 'destroy']);
+    Route::put('/students/{student}', [studentController::class, 'update']);
+
+    Route::patch('/students/{student}', [studentController::class, 'updatePartial']);
+
+    Route::delete('/students/{student}', [studentController::class, 'destroy']);
+});
