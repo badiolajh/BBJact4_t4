@@ -1,12 +1,12 @@
 ## Explicacion de mi API
 Mi api es sobre estudaintes, los campos que tienen son: 
 
-id   - este es autoincrementable, no es necesario ponerlo en las peticiones
-name  - admite hasta 255 caracteres
-email - el emai debe ser unico por usuario es decir no se debe repetir y debe contener el formato del email
-password - puedes poner cualquier caracter pero con la condicion de que deben ser minimo 8 caracteres
-phone  - aqui si o si deben ser exactamente 10 digitos
-language - puedes elegir entre: English,Spanish,French.
+id   - este es autoincrementable, no es necesario ponerlo en las peticiones <br>
+name  - admite hasta 255 caracteres <br>
+email - el emai debe ser unico por usuario es decir no se debe repetir y debe contener el formato del email <br>
+password - puedes poner cualquier caracter pero con la condicion de que deben ser minimo 8 caracteres <br>
+phone  - aqui si o si deben ser exactamente 10 digitos <br>
+language - puedes elegir entre: English,Spanish,French. <br>
 
 Para poder usarla es necesario contar con un token
 que se puede poner en la pestaña de Auth
