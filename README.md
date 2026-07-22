@@ -17,10 +17,11 @@ que se puede poner en la pestaña de Auth
 
 http://2.24.77.138:8081/api/register <br>
 
-Para poder registrarse es necesario rellenar los campos anteriores, al registrar generara un token
-nos servira para realizar las demas peticiones.
-
-Al realizar correctamente la peticion nos mandara un mensaje de "Registro exitoso".
+Para poder registrarse es necesario rellenar los campos anteriores, al registrar generara un token <br>
+nos servira para realizar las demas peticiones. <br>
+ 
+Al realizar correctamente la peticion nos mandara un mensaje de "Registro exitoso". <br>
+Nos mostrara un formato json con todos los datos del estudainte y nos mandara un codigo 201 <br>
 
 
   ![Registro](public/images/Post_Registro.png)
@@ -29,7 +30,9 @@ Al realizar correctamente la peticion nos mandara un mensaje de "Registro exitos
 
 http://2.24.77.138:8081/api/login <br>
 
-  Aqui uicamente se pedira en email y un password, si la peticion es exito nos dira un mensaje de "Login exitoso".
+  Aqui uicamente se pedira en email y un password, si la peticion es exito nos dira un mensaje de "Login exitoso". <br>
+  caso contrario si ponemos incorrectamen el email o la contrase;a (Al menos uno mal) nos dira "Credenciales incorrectas" <br>
+  Una vez validado todo nos mos mostrara aparte del mensaje de login exitoso, tambien un json con todos los datos, un token generado para este usuario y el codigo 200 <br>
 
   ![Login](public/images/Post_Login.png)
 
@@ -40,7 +43,9 @@ http://2.24.77.138:8081/api/students <br>
 Accept application/json <br>
 Auth: 1|HpYAa9Xq6oKlyPXrlMFs99QjBDMyuDR2hnZkyU7D31d7e194 <br>
 
-  Aqui podremos solicitar todos los estudiantes en la BD, para poderla realizar es necesaria el token, puede ser cualquiera generado.
+  Aqui podremos solicitar todos los estudiantes en la BD, para poderla realizar es necesaria el token, puede ser cualquiera generado. <br>
+  Una vez validado el token nos mostrara 10 usaurios por pagina en formato json.<br>
+  
   
   ![Obtener students](public/images/GET_obtener_estudents.png)
 
@@ -51,7 +56,8 @@ http://2.24.77.138:8081/api/students/2 <br>
 Accept application/json <br>
 Auth: 1|HpYAa9Xq6oKlyPXrlMFs99QjBDMyuDR2hnZkyU7D31d7e194 <br>
 
-  Es lo mismo que el anterios, con la diferencia de que aqui tendremos que poner el id del usaurio que querramos ver, esto va la parte de la url.
+  Es lo mismo que el anterios, con la diferencia de que aqui tendremos que poner el id del usaurio que querramos ver, esto va la parte de la url. <br>
+  Solo nos mostrara en formato json el usuario solicitado. <br>
   
   ![Obtener student por ID](public/images/GET_obtener_estudents_by_id.png)
 
@@ -75,8 +81,8 @@ Accept application/json <br>
 Content-Type application/json <br>
 Auth: 2|hAUGAdudXfgIwJDCi8N47bztE7x993o3xslJ1blc42bcd0e5 <br>
 
-  Aqui podemos actualizar cualquier estudiante de la BD, para indicar cual queremos actualizar es necesatio poner el id en la url
-  Es necesario llenar todos los datos y contar con cualquier token.
+  Aqui podemos actualizar cualquier estudiante de la BD, para indicar cual queremos actualizar es necesatio poner el id en la url <br>
+  Es necesario llenar todos los datos y contar con cualquier token. <br>
   
   ![Actualización PUT](public/images/PUT_actualizacion_de_students.png)
 
