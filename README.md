@@ -15,6 +15,8 @@ que se puede poner en la pestaña de Auth
 
 * **Registro:**
 
+http://2.24.77.138:8081/api/register <br>
+
 Para poder registrarse es necesario rellenar los campos anteriores, al registrar generara un token
 nos servira para realizar las demas peticiones.
 
@@ -25,11 +27,18 @@ Al realizar correctamente la peticion nos mandara un mensaje de "Registro exitos
 
 * **Login:**
 
+http://2.24.77.138:8081/api/login <br>
+
   Aqui uicamente se pedira en email y un password, si la peticion es exito nos dira un mensaje de "Login exitoso".
 
   ![Login](public/images/Post_Login.png)
 
 * **Obtener todos los students (GET):**
+
+http://2.24.77.138:8081/api/students <br>
+
+Accept application/json <br>
+Auth: 1|HpYAa9Xq6oKlyPXrlMFs99QjBDMyuDR2hnZkyU7D31d7e194 <br>
 
   Aqui podremos solicitar todos los estudiantes en la BD, para poderla realizar es necesaria el token, puede ser cualquiera generado.
   
@@ -37,17 +46,34 @@ Al realizar correctamente la peticion nos mandara un mensaje de "Registro exitos
 
 * **Obtener student por ID (GET):**
 
+http://2.24.77.138:8081/api/students/2 <br>
+
+Accept application/json <br>
+Auth: 1|HpYAa9Xq6oKlyPXrlMFs99QjBDMyuDR2hnZkyU7D31d7e194 <br>
+
   Es lo mismo que el anterios, con la diferencia de que aqui tendremos que poner el id del usaurio que querramos ver, esto va la parte de la url.
   
   ![Obtener student por ID](public/images/GET_obtener_estudents_by_id.png)
 
 * **Crear nuevo student (POST):**
 
+http://2.24.77.138:8081/api/students <br>
+
+Accept application/json <br>
+Content-Type application/json <br>
+Auth: 1|HpYAa9Xq6oKlyPXrlMFs99QjBDMyuDR2hnZkyU7D31d7e194 <br>
+
   Para crear un nuevo studiante se solicita rellenar todos los datos y aqui si es necesario contar con un token.
   
   ![Nuevo student](public/images/Post_nuevo_student.png)
 
 * **Actualizar student completo (PUT):**
+
+http://2.24.77.138:8081/api/students/2 <br>
+
+Accept application/json <br>
+Content-Type application/json <br>
+Auth: 2|hAUGAdudXfgIwJDCi8N47bztE7x993o3xslJ1blc42bcd0e5 <br>
 
   Aqui podemos actualizar cualquier estudiante de la BD, para indicar cual queremos actualizar es necesatio poner el id en la url
   Es necesario llenar todos los datos y contar con cualquier token.
@@ -56,12 +82,22 @@ Al realizar correctamente la peticion nos mandara un mensaje de "Registro exitos
 
 * **Actualización parcial (PATCH):**
 
+http://2.24.77.138:8081/api/students/2 <br>
+
+Accept application/json <br>
+Content-Type application/json <br>
+Auth: 2|hAUGAdudXfgIwJDCi8N47bztE7x993o3xslJ1blc42bcd0e5 <br>
+
   Aqui podemos actualizar cualquier estudiante de la BD, para indicar cual queremos actualizar es necesatio poner el id en la url
   No es necesario llenar todos los datos pero si contar con cualquier token.
   
   ![Actualización PATCH](public/images/PATCH_Actualizacion_no_obligatoria.png)
 
 * **Borrar student (DELETE):**
+
+http://2.24.77.138:8081/api/students/4 <br>
+
+Auth: 4|1AbZHYgeaxBiwlKxsJ89MNkLCd5zqMjmh06wrVkp254ab87e <br>
 
   Para borrar un estudiante de la BD, debemos indicar obligariamente en la parte de la url el id del estudiante a eliminar
   Necesitamos contar con un token.
